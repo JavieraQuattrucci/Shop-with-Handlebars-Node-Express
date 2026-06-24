@@ -6,7 +6,7 @@
 
 Solución utilizando **Express** como servidor web y **express-handlebars** como motor de plantillas. El resultado es una app multi-página con layout compartido, parciales reutilizables (navbar, footer), helpers personalizados y procesamiento de formularios POST.
 
-![Home](./web/public/img/pantallazo01.jpg)
+![Home](./public/img/pantallazo01.jpg)
 
 
 ---
