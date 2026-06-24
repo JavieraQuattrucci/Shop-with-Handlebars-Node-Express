@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniShop — Demo Visual</title>
+  <style>
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar visual (no funcional en modo standalone) -->
+  <nav class="navbar">
+    <div class="navbar-brand uncial-antiqua-regular">-MiniShop</div>
+    <ul class="navbar-links">
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#">Nosotros</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- Banner de demo -->
+  <div class="demo-banner">
+    <strong>Demo Visual — Modo Standalone</strong> &nbsp;|&nbsp;
+    Para la versión dinámica con Handlebars ejecuta: <code>npm start</code> y abre
+    <code>http://localhost:3004</code>
+  </div>
+
+  <div class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1 class="uncial-antiqua-regular">MINISHOP</h1>
+      <p class="m-plus-2-light">¡Descubre nuestra colección de temporada!</p>
+      <div id="server-status" class="offline">
+        <span id="status-dot"></span>
+        <span id="status-text">Verificando servidor...</span>
+      </div>
+    </section>
+
+    <!-- Lista de productos (renderizada con JavaScript) -->
+    <h2 class="section-title">Nuestros Productos</h2>
+    <div class="productos-grid" id="productos-grid">
+      <!-- Generado por JavaScript -->
+    </div>
+
+    <!-- Rutas disponibles -->
+    <section class="hbs-section">
+      <h2>🗺️ Rutas del servidor (puerto 3004)</h2>
+      <div class="routes-grid">
+        <div class="route-card">
+          <span class="route-method method-get">GET</span>
+          <div class="route-path">/</div>
+          <div class="route-desc">Página principal — lista de productos</div>
+        </div>
+        <div class="route-card">
+          <span class="route-method method-get">GET</span>
+          <div class="route-path">/about</div>
+          <div class="route-desc">Información de la tienda</div>
+        </div>
+        <div class="route-card">
+          <span class="route-method method-get">GET</span>
+          <div class="route-path">/contact</div>
+          <div class="route-desc">Formulario de contacto</div>
+        </div>
+        <div class="route-card">
+          <span class="route-method method-post">POST</span>
+          <div class="route-path">/contact</div>
+          <div class="route-desc">Procesar formulario → success</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla de sintaxis Handlebars -->
+    <section class="hbs-section">
+      <h2>📐 Handlebars: Referencia Rápida</h2>
+      <table class="hbs-table">
+        <thead>
+          <tr>
+            <th>Sintaxis</th>
+            <th>Qué hace</th>
+            <th>Ejemplo en este proyecto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>{{variable}}</code></td>
+            <td>Interpola una variable (escapa HTML)</td>
+            <td><code>{{tienda}}</code> → "MiniShop"</td>
+          </tr>
+          <tr>
+            <td><code>{{{body}}}</code></td>
+            <td>Inserta el HTML del layout sin escapar</td>
+            <td>Usado en <code>main.handlebars</code></td>
+          </tr>
+          <tr>
+            <td><code>{{#each lista}} ... {{/each}}</code></td>
+            <td>Itera sobre un array; cada ítem es <code>this</code></td>
+            <td><code>{{#each productos}}</code> en home.handlebars</td>
+          </tr>
+          <tr>
+            <td><code>{{#if condición}} ... {{else}} ... {{/if}}</code></td>
+            <td>Renderiza condicionalmente</td>
+            <td><code>{{#if disponible}}</code> para badges y botones</td>
+          </tr>
+          <tr>
+            <td><code>{{#unless condición}} ... {{/unless}}</code></td>
+            <td>Inverso de <code>{{#if}}</code></td>
+            <td><code>{{#unless disponible}}</code> para clase "agotado"</td>
+          </tr>
+          <tr>
+            <td><code>{{> parcial}}</code></td>
+            <td>Incluye un parcial (fragmento reutilizable)</td>
+            <td><code>{{> navbar}}</code>, <code>{{> footer}}</code></td>
+          </tr>
+          <tr>
+            <td><code>{{helper argumento}}</code></td>
+            <td>Llama a un helper personalizado</td>
+            <td><code>{{mayusculas tienda}}</code> → "MINISHOP"</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Instrucciones de ejecución -->
+    <section class="instructions">
+      <h2>🚀 Cómo ejecutar el proyecto</h2>
+      <ol>
+        <li><strong>Instala las dependencias:</strong> Ejecuta el siguiente comando en la carpeta del proyecto.</li>
+        <li><strong>Inicia el servidor:</strong> Usa <code>npm start</code> o <code>npm run dev</code> con nodemon para auto-reload.</li>
+        <li><strong>Abre el navegador:</strong> Ve a <code>http://localhost:3004</code> para ver la versión dinámica con Handlebars.</li>
+      </ol>
+      <div class="code-block">
+        <span class="comment"># 1. Ir a la carpeta del proyecto</span><br>
+        <span class="cmd">cd Modulo_6/Leccion_4</span><br><br>
+        <span class="comment"># 2. Instalar dependencias (express, express-handlebars)</span><br>
+        <span class="cmd">npm install</span><br><br>
+        <span class="comment"># 3. Iniciar el servidor en puerto 3004</span><br>
+        <span class="cmd">npm start</span><br><br>
+        <span class="comment"># 4. Abrir en el navegador</span><br>
+        <span class="url">http://localhost:3004</span><br><br>
+        <span class="comment"># 5. Prueba de rutas con curl</span><br>
+        <span class="cmd">curl http://localhost:3004</span><br>
+        <span class="cmd">curl http://localhost:3004/about</span><br>
+        <span class="cmd">curl -X PUT http://localhost:3004</span>
+        <span class="comment">   ← responde 405</span>
+      </div>
+    </section>
+
+    <!-- Formulario demo visual -->
+    <section class="demo-form-section">
+      <h2>📬 Formulario de Contacto (demo visual)</h2>
+      <p>
+        Este formulario es solo para visualización. En el servidor real, al hacer submit
+        se envía un <strong>POST /contact</strong> y Express procesa <code>req.body</code> con
+        los datos ingresados, luego renderiza <code>success.handlebars</code>.
+      </p>
+      <form class="contact-form" onsubmit="handleDemoSubmit(event)">
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-comprar" style="width: auto; padding: .6rem 1.75rem;">
+          Enviar mensaje (demo)
+        </button>
+      </form>
+      <div id="demo-response" style="display:none; margin-top:1rem; padding:.85rem 1rem; background:rgba(76,175,80,.1); border:1px solid var(--success); border-radius:8px; color:var(--success);"></div>
+    </section>
+
+  </div><!-- /container -->
+
+  <footer>
+    <p>© 2026 MiniShop · Bootcamp JavaScript · Módulo 6 Lección 4</p>
+    <p>Construido con Node.js + Express + Handlebars &nbsp;|&nbsp; Demo standalone sin servidor</p>
+  </footer>
+
+  <script>
+    // ── Datos de productos (idénticos a server.js) ────────────────────────
+    const productos = [
+      { nombre: 'Camiseta Básica',     precio: 15, disponible: true,  imagen: 'https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=400' },
+      { nombre: 'Pantalón Jeans',      precio: 30, disponible: false, imagen: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400' },
+      { nombre: 'Zapatos Deportivos',  precio: 50, disponible: true,  imagen: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400' },
+      { nombre: 'Chaqueta de Cuero',   precio: 80, disponible: true,  imagen: 'https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?w=400' },
+      { nombre: 'Gorra Clásica',       precio: 12, disponible: true,  imagen: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400' },
+      { nombre: 'Bolso de Mano',       precio: 45, disponible: false, imagen: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400' },
+      { nombre: 'Reloj Digital',       precio: 60, disponible: true,  imagen: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400' },
+      { nombre: 'Bufanda de Lana',     precio: 18, disponible: true,  imagen: 'https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?w=400' },
+      { nombre: 'Sudadera Hoodie',     precio: 35, disponible: false, imagen: 'https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=400' },
+      { nombre: 'Gafas de Sol',        precio: 25, disponible: true,  imagen: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400' }
+    ];
+
+    // ── Renderizar productos ──────────────────────────────────────────────
+    function renderProductos() {
+      const grid = document.getElementById('productos-grid');
+      grid.innerHTML = productos.map(p => `
+        <div class="producto-card ${p.disponible ? '' : 'agotado'}">
+          <div class="producto-imagen">
+            <img src="${p.imagen}" alt="${p.nombre}" loading="lazy">
+            <span class="badge ${p.disponible ? 'badge-stock' : 'badge-agotado'}">
+              ${p.disponible ? 'En stock' : 'Agotado'}
+            </span>
+          </div>
+          <div class="producto-info">
+            <h3>${p.nombre}</h3>
+            <p class="precio">$${p.precio}</p>
+            ${p.disponible
+              ? `<button class="btn btn-comprar" onclick="alert('Demo: Agregar ${p.nombre} al carrito')">Agregar al carrito</button>`
+              : `<button class="btn btn-disabled" disabled>No disponible</button>`
+            }
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ── Verificar si el servidor está corriendo ───────────────────────────
+    async function checkServerStatus() {
+      const el = document.getElementById('server-status');
+      const dot = document.getElementById('status-dot');
+      const text = document.getElementById('status-text');
+      try {
+        // Intento con un fetch de no-cors solo para detectar si hay algo escuchando
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 2000);
+        const resp = await fetch('http://localhost:3004', { signal: ctrl.signal, mode: 'no-cors' });
+        clearTimeout(timer);
+        el.className = 'online';
+        text.textContent = 'Servidor activo en localhost:3004';
+      } catch (err) {
+        el.className = 'offline';
+        text.textContent = 'Servidor offline — ejecuta npm start';
+      }
+    }
+
+    // ── Formulario demo ───────────────────────────────────────────────────
+    function handleDemoSubmit(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const resp = document.getElementById('demo-response');
+      resp.style.display = 'block';
+      resp.innerHTML = `✅ <strong>Demo:</strong> Gracias, <strong>${nombre.toUpperCase()}</strong>. En el servidor real esto renderizaría success.handlebars via POST /contact.`;
+      e.target.reset();
+    }
+
+    // ── Init ──────────────────────────────────────────────────────────────
+    renderProductos();
+    checkServerStatus();
+  </script>
+
+</body>
+</html>
